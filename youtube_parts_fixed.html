@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YouTube Parts Navigation</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background: #f0f0f0;
+      padding: 20px;
+    }
+    #buttons {
+      margin-top: 20px;
+      display: flex;
+      gap: 10px;
+    }
+    button {
+      padding: 10px 20px;
+      font-size: 16px;
+      cursor: pointer;
+      border: none;
+      border-radius: 6px;
+      background: #007bff;
+      color: white;
+    }
+    button:hover {
+      background: #0056b3;
+    }
+  </style>
+</head>
+<body>
+  <h1>YouTube Video Parts</h1>
+
+  <iframe
+    id="ytplayer"
+    width="560"
+    height="315"
+    src="https://www.youtube.com/embed/MrmeNIxpEPM?enablejsapi=1"
+    frameborder="0"
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+    allowfullscreen
+  ></iframe>
+
+  <div id="buttons">
+    <button onclick="goTo(30)">Part 1</button>
+    <button onclick="goTo(60)">Part 2</button>
+    <button onclick="goTo(90)">Part 3</button>
+    <button onclick="goTo(120)">Part 4</button>
+  </div>
+
+  <script>
+    let player;
+    function onYouTubeIframeAPIReady() {
+      player = new YT.Player('ytplayer');
+    }
+
+    const tag = document.createElement('script');
+    tag.src = "https://www.youtube.com/iframe_api";
+    document.body.appendChild(tag);
+
+    function goTo(seconds) {
+      if (player && player.seekTo) {
+        player.seekTo(seconds, true);
+      }
+    }
+  </script>
+</body>
+</html>
